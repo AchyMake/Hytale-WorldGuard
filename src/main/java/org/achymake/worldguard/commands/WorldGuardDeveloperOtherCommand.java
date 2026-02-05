@@ -8,7 +8,7 @@ import com.hypixel.hytale.server.core.command.system.basecommands.CommandBase;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import org.achymake.worldguard.WorldGuard;
 import org.achymake.worldguard.handlers.MessageHandler;
-import org.achymake.worldguard.handlers.PlayerRefHandler;
+import org.achymake.worldguard.handlers.PlayerHandler;
 
 import javax.annotation.Nonnull;
 
@@ -21,8 +21,8 @@ public class WorldGuardDeveloperOtherCommand extends CommandBase {
     private MessageHandler getMessageHandler() {
         return getInstance().getMessageHandler();
     }
-    private PlayerRefHandler getPlayerRefHandler() {
-        return getInstance().getPlayerRefHandler();
+    private PlayerHandler getPlayerRefHandler() {
+        return getInstance().getPlayerHandler();
     }
     WorldGuardDeveloperOtherCommand() {
         super("make other developer");

@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import org.achymake.worldguard.WorldGuard;
-import org.achymake.worldguard.handlers.PlayerRefHandler;
+import org.achymake.worldguard.handlers.PlayerHandler;
 import org.achymake.worldguard.handlers.UniverseHandler;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
@@ -27,8 +27,8 @@ public class DamageEvent extends EntityEventSystem<EntityStore, Damage> {
     private WorldGuard getInstance() {
         return WorldGuard.getInstance();
     }
-    private PlayerRefHandler getPlayerRefHandler() {
-        return getInstance().getPlayerRefHandler();
+    private PlayerHandler getPlayerHandler() {
+        return getInstance().getPlayerHandler();
     }
     private UniverseHandler getUniverseHandler() {
         return getInstance().getUniverseHandler();
@@ -51,7 +51,7 @@ public class DamageEvent extends EntityEventSystem<EntityStore, Damage> {
                 event.setCancelled(true);
                 world.execute(() -> store.addComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(world, world.getWorldConfig().getSpawnProvider().getSpawnPoint(world, world.getWorldConfig().getUuid()))));
             } else {
-                if (getPlayerRefHandler().isDeveloper(playerRef)) {
+                if (getPlayerHandler().isDeveloper(playerRef)) {
                     playerRef.sendMessage(Message.join(
                             Message.raw("You just got damaged").color(Color.ORANGE),
                             Message.raw(": " + cause.getId())
@@ -72,7 +72,7 @@ public class DamageEvent extends EntityEventSystem<EntityStore, Damage> {
             if (victim == null)return;
             var victimID = victim.getNPCTypeId();
             if (victimID == null)return;
-            if (getPlayerRefHandler().isDeveloper(attackerPlayerRef)) {
+            if (getPlayerHandler().isDeveloper(attackerPlayerRef)) {
                 attackerPlayerRef.sendMessage(Message.join(
                         Message.raw("You just attacked").color(Color.ORANGE),
                         Message.raw(": " + victimID)

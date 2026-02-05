@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.event.events.ecs.BreakBlockEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.achymake.worldguard.WorldGuard;
-import org.achymake.worldguard.handlers.PlayerRefHandler;
+import org.achymake.worldguard.handlers.PlayerHandler;
 import org.achymake.worldguard.handlers.ScheduleHandler;
 import org.achymake.worldguard.handlers.UniverseHandler;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
@@ -26,8 +26,8 @@ public class BreakBlock extends EntityEventSystem<EntityStore, BreakBlockEvent> 
     private WorldGuard getInstance() {
         return WorldGuard.getInstance();
     }
-    private PlayerRefHandler getPlayerRefHandler() {
-        return getInstance().getPlayerRefHandler();
+    private PlayerHandler getPlayerHandler() {
+        return getInstance().getPlayerHandler();
     }
     private UniverseHandler getUniverseHandler() {
         return getInstance().getUniverseHandler();
@@ -47,7 +47,7 @@ public class BreakBlock extends EntityEventSystem<EntityStore, BreakBlockEvent> 
         var playerRef = store.getComponent(archetypeChunk.getReferenceTo(index), PlayerRef.getComponentType());
         if (playerRef == null)return;
         var blockID = event.getBlockType().getId();
-        if (getPlayerRefHandler().isDeveloper(playerRef)) {
+        if (getPlayerHandler().isDeveloper(playerRef)) {
             playerRef.sendMessage(Message.join(
                     Message.raw("You just broke").color(Color.ORANGE),
                     Message.raw(": " + blockID)
@@ -55,7 +55,7 @@ public class BreakBlock extends EntityEventSystem<EntityStore, BreakBlockEvent> 
         }
         var world = store.getExternalData().getWorld();
         if (!getUniverseHandler().isProtected(world))return;
-        if (getPlayerRefHandler().isBuilder(playerRef))return;
+        if (getPlayerHandler().isBuilder(playerRef))return;
         if (getUniverseHandler().isWhitelisted(world, "BreakBlock", blockID)) {
             var vector3i = event.getTargetBlock();
             if (blockID.contains("Ore")) {

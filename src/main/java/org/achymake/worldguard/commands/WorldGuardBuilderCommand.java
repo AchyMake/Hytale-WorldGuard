@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.achymake.worldguard.WorldGuard;
 import org.achymake.worldguard.handlers.MessageHandler;
-import org.achymake.worldguard.handlers.PlayerRefHandler;
+import org.achymake.worldguard.handlers.PlayerHandler;
 
 import javax.annotation.Nonnull;
 
@@ -21,8 +21,8 @@ public class WorldGuardBuilderCommand extends AbstractPlayerCommand {
     private MessageHandler getMessageHandler() {
         return getInstance().getMessageHandler();
     }
-    private PlayerRefHandler getPlayerRefHandler() {
-        return getInstance().getPlayerRefHandler();
+    private PlayerHandler getPlayerRefHandler() {
+        return getInstance().getPlayerHandler();
     }
     public WorldGuardBuilderCommand() {
         super("builder", "Allows to build in protected", false);

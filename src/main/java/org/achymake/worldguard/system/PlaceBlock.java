@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.event.events.ecs.PlaceBlockEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.achymake.worldguard.WorldGuard;
-import org.achymake.worldguard.handlers.PlayerRefHandler;
+import org.achymake.worldguard.handlers.PlayerHandler;
 import org.achymake.worldguard.handlers.UniverseHandler;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
@@ -22,8 +22,8 @@ public class PlaceBlock extends EntityEventSystem<EntityStore, PlaceBlockEvent> 
     private WorldGuard getInstance() {
         return WorldGuard.getInstance();
     }
-    private PlayerRefHandler getPlayerRefHandler() {
-        return getInstance().getPlayerRefHandler();
+    private PlayerHandler getPlayerHandler() {
+        return getInstance().getPlayerHandler();
     }
     private UniverseHandler getUniverseHandler() {
         return getInstance().getUniverseHandler();
@@ -40,7 +40,7 @@ public class PlaceBlock extends EntityEventSystem<EntityStore, PlaceBlockEvent> 
         if (!getUniverseHandler().isProtected(store.getExternalData().getWorld()))return;
         var playerRef = store.getComponent(archetypeChunk.getReferenceTo(index), PlayerRef.getComponentType());
         if (playerRef == null)return;
-        if (getPlayerRefHandler().isBuilder(playerRef))return;
+        if (getPlayerHandler().isBuilder(playerRef))return;
         event.setCancelled(true);
     }
     @Override

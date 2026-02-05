@@ -4,7 +4,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 
 import java.util.ArrayList;
 
-public class PlayerRefHandler {
+public class PlayerHandler {
     private final ArrayList<PlayerRef> builders = new ArrayList<>();
     private final ArrayList<PlayerRef> developers = new ArrayList<>();
     public boolean isBuilder(PlayerRef playerRef) {

@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.event.events.ecs.UseBlockEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.achymake.worldguard.WorldGuard;
-import org.achymake.worldguard.handlers.PlayerRefHandler;
+import org.achymake.worldguard.handlers.PlayerHandler;
 import org.achymake.worldguard.handlers.UniverseHandler;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
@@ -24,8 +24,8 @@ public class UseBlockPre extends EntityEventSystem<EntityStore, UseBlockEvent.Pr
     private WorldGuard getInstance() {
         return WorldGuard.getInstance();
     }
-    private PlayerRefHandler getPlayerRefHandler() {
-        return getInstance().getPlayerRefHandler();
+    private PlayerHandler getPlayerRefHandler() {
+        return getInstance().getPlayerHandler();
     }
     private UniverseHandler getUniverseHandler() {
         return getInstance().getUniverseHandler();

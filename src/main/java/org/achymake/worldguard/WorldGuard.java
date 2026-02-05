@@ -15,7 +15,7 @@ public class WorldGuard extends JavaPlugin {
     private static WorldGuard instance;
     private FileHandler fileHandler;
     private MessageHandler messageHandler;
-    private PlayerRefHandler playerRefHandler;
+    private PlayerHandler playerHandler;
     private RandomHandler randomHandler;
     private ScheduleHandler scheduleHandler;
     private UniverseHandler universeHandler;
@@ -28,7 +28,7 @@ public class WorldGuard extends JavaPlugin {
         instance = this;
         fileHandler = new FileHandler();
         messageHandler = new MessageHandler();
-        playerRefHandler = new PlayerRefHandler();
+        playerHandler = new PlayerHandler();
         randomHandler = new RandomHandler();
         scheduleHandler = new ScheduleHandler();
         universeHandler = new UniverseHandler();
@@ -49,7 +49,7 @@ public class WorldGuard extends JavaPlugin {
         entityStoreRegistry.registerSystem(new DamageEvent());
         entityStoreRegistry.registerSystem(new PlaceBlock());
         entityStoreRegistry.registerSystem(new UseBlockPre());
-        getCodecRegistry(Interaction.CODEC).register("UseBlock_WorldGuard", PlayerInteractSystem.class, PlayerInteractSystem.CODEC);
+        getCodecRegistry(Interaction.CODEC).register("UseBlock_WorldGuard", PlayerInteractSystem.class, PlayerInteractSystem.USE_CODEC);
     }
     public UniverseHandler getUniverseHandler() {
         return universeHandler;
@@ -60,8 +60,8 @@ public class WorldGuard extends JavaPlugin {
     public RandomHandler getRandomHandler() {
         return randomHandler;
     }
-    public PlayerRefHandler getPlayerRefHandler() {
-        return playerRefHandler;
+    public PlayerHandler getPlayerHandler() {
+        return playerHandler;
     }
     public MessageHandler getMessageHandler() {
         return messageHandler;
