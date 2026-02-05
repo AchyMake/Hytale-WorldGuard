@@ -1,0 +1,11 @@
+{
+  "Group": "org.achymake.worldguard",
+  "Main": "org.achymake.worldguard.WorldGuard",
+  "Name": "WorldGuard",
+  "Version": "1.0.0",
+  "Authors": [
+    {
+      "Name": "AchyMake"
+    }
+  ]
+}
