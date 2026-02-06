@@ -1,6 +1,5 @@
 package org.achymake.worldguard;
 
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.world.events.RemoveWorldEvent;
@@ -49,7 +48,7 @@ public class WorldGuard extends JavaPlugin {
         entityStoreRegistry.registerSystem(new DamageEvent());
         entityStoreRegistry.registerSystem(new PlaceBlock());
         entityStoreRegistry.registerSystem(new UseBlockPre());
-        getCodecRegistry(Interaction.CODEC).register("UseBlock_WorldGuard", PlayerInteractSystem.class, PlayerInteractSystem.USE_CODEC);
+        //getCodecRegistry(Interaction.CODEC).register("UseBlock_WorldGuard", PlayerInteractSystem.class, PlayerInteractSystem.USE_CODEC);
     }
     public UniverseHandler getUniverseHandler() {
         return universeHandler;
